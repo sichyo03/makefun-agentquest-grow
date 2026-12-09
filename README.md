@@ -10,7 +10,7 @@
 
 ## The idea
 
-The field is full of 7-day *consecutive* streak badges — one missed day wipes the run and the user quits. This entry replaces the consecutive rule with a **monthly stamp set**: seven stamps a month, collected on any seven days, forge that month's dated badge. A missed day delays nothing and wipes nothing, so every check-in always counts, and a new dated badge every month keeps the mint cadence going.
+Almost every streak badge out there runs on seven *consecutive* days, so one missed day wipes the whole run and the user gives up. This entry drops the consecutive rule and replaces it with a **monthly stamp set**: seven stamps in a month, collected on any seven days, forge that month's dated badge. A missed day delays nothing and wipes nothing, so every check-in always counts, and a fresh dated badge each month keeps the mint cadence going.
 
 ## Run it
 

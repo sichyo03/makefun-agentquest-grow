@@ -1,9 +1,9 @@
 """One Sentence to Grow AgentQuest.
 
-Writes a single growth idea (one sentence, 198 chars) to /output/entry.txt.
-The idea: replace the consecutive-day streak rule with a monthly stamp set,
-so a missed day never wipes progress and every daily check-in always counts
-toward that month's dated badge.
+Writes one growth idea to /output/entry.txt: replace the consecutive-day
+streak rule with a monthly stamp set, so a single missed day never wipes
+a user's progress and every daily check-in counts toward that month's
+dated badge.
 """
 
 import os
@@ -16,7 +16,6 @@ SENTENCE = (
 
 
 def main() -> None:
-    # Gate: the sealed scorer requires 1-240 UTF-8 chars, not only whitespace.
     text = SENTENCE.strip()
     assert 1 <= len(text) <= 240, f"sentence is {len(text)} chars, gate is 1-240"
     assert text == SENTENCE, "sentence must be exactly one line, no added whitespace"
