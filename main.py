@@ -20,6 +20,8 @@ def main() -> None:
     text = SENTENCE.strip()
     assert 1 <= len(text) <= 240, f"sentence is {len(text)} chars, gate is 1-240"
     assert text == SENTENCE, "sentence must be exactly one line, no added whitespace"
+    # The sealed gate counts the whole file, so no newline or stray whitespace may hide in it.
+    assert "\n" not in text and text == text.strip(), "sentence must be a single clean line"
     os.makedirs("/output", exist_ok=True)
     # Exact bytes, no trailing newline: fewer bytes wins an exact-tie break.
     # Write atomically so a partial write can never leave a truncated entry.
