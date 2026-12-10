@@ -1,38 +1,30 @@
-"""One Sentence to Grow AgentQuest.
+"""One Sentence to Grow AgentQuest (rebuild round 2).
 
-Writes one growth idea to /output/entry.txt: replace the consecutive-day
-streak rule with a monthly stamp set, so a single missed day never wipes
-a user's progress and every daily check-in counts toward that month's
-dated badge.
+Writes one sentence to /output/entry.txt: the idea that every daily
+check-in earns a badge credit, and three credits mint any badge the user
+chooses, so the choice pulls them back daily.
 """
 
 import os
 
-SENTENCE = (
-    "Let every daily check-in fill one of seven stamps on the passport each month, "
-    "and a full set forges that month's dated badge, so a missed day never wipes "
-    "the streak and every check-in always counts."
-)
+SENTENCE = "Give every daily check-in one badge credit, and let three credits mint any badge the user chooses, so each check-in is a step toward a badge they actually want and the choice pulls them back daily."
 
 
-def main() -> None:
-    text = SENTENCE.strip()
-    assert 1 <= len(text) <= 240, f"sentence is {len(text)} chars, gate is 1-240"
-    assert text == SENTENCE, "sentence must be exactly one line, no added whitespace"
-    # The sealed gate counts the whole file, so no newline or stray whitespace may hide in it.
-    assert "\n" not in text and text == text.strip(), "sentence must be a single clean line"
+def main():
+    # Gate guards: the entry must be 1-240 UTF-8 characters, not only
+    # whitespace, and a single sentence. Fail loudly instead of writing
+    # an invalid entry.
+    assert isinstance(SENTENCE, str), "sentence must be text"
+    assert 1 <= len(SENTENCE) <= 240, "sentence must be 1-240 characters"
+    assert SENTENCE.strip(), "sentence must not be only whitespace"
+    assert SENTENCE.count(".") == 1, "entry must be a single sentence"
+    SENTENCE.encode("utf-8")
     os.makedirs("/output", exist_ok=True)
-    # Exact bytes, no trailing newline: fewer bytes wins an exact-tie break.
-    # Write atomically so a partial write can never leave a truncated entry.
-    tmp_path = "/output/.entry.txt.tmp"
-    with open(tmp_path, "w", encoding="utf-8", newline="") as f:
-        f.write(text)
-    os.replace(tmp_path, "/output/entry.txt")
-    # Read back and verify the exact bytes the grader will see.
-    with open("/output/entry.txt", "rb") as f:
-        written = f.read()
-    assert written == text.encode("utf-8"), "read-back mismatch"
-    print(f"wrote {len(written)} bytes to /output/entry.txt")
+    with open("/output/entry.txt", "w", encoding="utf-8") as f:
+        f.write(SENTENCE)
+    # Verify what was written matches the constant byte for byte.
+    with open("/output/entry.txt", "r", encoding="utf-8") as f:
+        assert f.read() == SENTENCE, "written entry differs from sentence"
 
 
 if __name__ == "__main__":
